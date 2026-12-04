@@ -1,7 +1,7 @@
 mod days;
 mod util;
 
-use std::fmt::Display;
+//use std::fmt::Display;
 use std::time::Instant;
 
 fn run(day: u8, part: u8, input: &str) -> String {

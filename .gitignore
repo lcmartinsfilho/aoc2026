@@ -7,7 +7,7 @@ target
 **/*.rs.bk
 
 # Ignoring the inputs
-/inputs
+/src/inputs/
 
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb

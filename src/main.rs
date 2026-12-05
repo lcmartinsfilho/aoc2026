@@ -2,7 +2,21 @@ mod days;
 mod util;
 
 //use std::fmt::Display;
+use clap::Parser;
 use std::time::Instant;
+
+/// Advent of Code 2026 solutions
+#[derive(Parser)]
+#[command(version, about)]
+struct Cli {
+    /// Day to run
+    #[arg(value_parser = clap::value_parser!(u8).range(1..=25))]
+    day: u8,
+
+    /// Part to run (runs both if omitted)
+    #[arg(value_parser = clap::value_parser!(u8).range(1..=2))]
+    part: Option<u8>,
+}
 
 fn run(day: u8, part: u8, input: &str) -> String {
     macro_rules! dispatch {
@@ -18,13 +32,11 @@ fn run(day: u8, part: u8, input: &str) -> String {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let day: u8 = args
-        .first()
-        .map_or_else(|| panic!("usage: aoc <day> [part]"), |d| d.parse().unwrap());
-    let part = args.get(1).and_then(|p| p.parse().ok());
+    let Cli { day, part } = Cli::parse();
 
-    let input = std::fs::read_to_string(format!("inputs/day{day:02}.txt")).unwrap();
+    let path = format!("inputs/day{day:02}.txt");
+    let input =
+        std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read {path}: {e}"));
 
     for p in part.map_or(vec![1, 2], |p| vec![p]) {
         let t = Instant::now();

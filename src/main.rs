@@ -10,7 +10,7 @@ use std::time::Instant;
 #[command(version, about)]
 struct Cli {
     /// Day to run
-    #[arg(value_parser = clap::value_parser!(u8).range(1..=25))]
+    #[arg(value_parser = clap::value_parser!(u8).range(1..=12))]
     day: u8,
 
     /// Part to run (runs both if omitted)
@@ -28,7 +28,20 @@ fn run(day: u8, part: u8, input: &str) -> String {
             }
         }
     }
-    dispatch! { 1 => day01, 2 => day02 }
+    dispatch! {
+        1 => day01,
+        2 => day02,
+        3 => day03,
+        4 => day04,
+        5 => day05,
+        6 => day06,
+        7 => day07,
+        8 => day08,
+        9 => day09,
+        10 => day10,
+        11 => day11,
+        12 => day12,
+    }
 }
 
 fn main() {
